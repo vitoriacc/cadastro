@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F4EFE6">
+<title>Cadastro · Vitória Country Club</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #F4EFE6; }
+  iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+  .aviso { font: 17px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; color: #1F3A2E; max-width: 28rem; margin: 18vh auto 0; padding: 0 24px; }
+  .aviso b { display: block; font: 600 13px/1 Georgia, serif; letter-spacing: .18em; color: #8A6F43; margin-bottom: 18px; }
+  @media (prefers-color-scheme: dark) { html, body { background: #112018; } .aviso { color: #ECE6DA; } .aviso b { color: #C9AE80; } }
+</style>
+</head>
+<body>
+<script>
+  // Página do clube que mostra, por dentro, o formulário de cadastro (App da Web do Google).
+  // Aberto assim, o Google não põe o aviso "Esta aplicação foi criada por um utilizador do Google Apps Script".
+  // O link individual (?t= cadastro, ?d= dependentes) passa sem mudança para o formulário.
+  var APP = 'https://script.google.com/macros/s/AKfycbw98AwKoC_O4_dgC6IQsRe-Moki4LubRRUJFUbM4cUAJDkSr4OYG1FRc2U7Tcs4k13f/exec';
+  var q = new URLSearchParams(location.search), p = new URLSearchParams();
+  ['t', 'd'].forEach(function (k) { if (q.get(k)) p.set(k, q.get(k)); });
+  if (p.toString()) {
+    var f = document.createElement('iframe');
+    f.src = APP + '?' + p.toString();
+    f.title = 'Cadastro · Vitória Country Club';
+    f.allow = 'camera; clipboard-write';
+    document.body.appendChild(f);
+  } else {
+    document.body.innerHTML = '<div class="aviso"><b>VITÓRIA COUNTRY CLUB</b>Para fazer o seu cadastro, use o link individual que você recebeu do clube pelo WhatsApp.</div>';
+  }
+</script>
+<noscript><div class="aviso"><b>VITÓRIA COUNTRY CLUB</b>Ative o JavaScript do navegador para abrir o cadastro.</div></noscript>
+</body>
+</html>
